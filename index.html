@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ministerio de Alabanza — Repertorio</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Font Awesome para iconos -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+:root{
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --muted: #6b7280;
+  --text: #0f172a;
+  --accent: #0056ff;
+  --accent-2: #7c3aed;
+  --radius: 14px;
+  --shadow: 0 8px 28px rgba(0,0,0,0.08);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family: Inter, system-ui, sans-serif;
+  background: linear-gradient(180deg,#f3f6fb,#e8edf7);
+  padding:30px;
+}
+
+.container{max-width:1200px;margin:0 auto;}
+
+/* ---------------------- CABECERA ---------------------- */
+header{
+  display:flex;
+  gap:20px;
+  padding:25px;
+  background:rgba(255,255,255,0.7);
+  border-radius:20px;
+  backdrop-filter:blur(14px);
+  box-shadow:0 10px 40px rgba(0,0,0,0.08);
+  border:1px solid rgba(255,255,255,0.45);
+  margin-bottom:25px;
+}
+
+.logo{
+  width:85px;height:85px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:white;
+  display:flex;justify-content:center;align-items:center;
+  border-radius:18px;
+  font-size:28px;
+  font-weight:800;
+  box-shadow:0 10px 40px rgba(0,0,0,0.12);
+}
+
+.title h1{
+  margin:0;
+  font-size:28px;
+  font-weight:800;
+  color:var(--text);
+}
+.subtitle{
+  margin-top:6px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.meta-pill{
+  background:rgba(0,86,255,0.08);
+  padding:6px 14px;
+  border-radius:999px;
+  color:var(--accent);
+  border:1px solid rgba(0,86,255,0.08);
+  font-size:13px;
+  margin-top:12px;
+  display:inline-block;
+}
+
+/* ---------------------- LISTAS Y TARJETAS ---------------------- */
+.compact-list{
+  background:white;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid rgba(0,0,0,0.05);
+  box-shadow:0 4px 18px rgba(0,0,0,0.05);
+  margin-bottom:18px;
+}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+
+.card{
+  background:white;
+  border-radius:16px;
+  padding:14px;
+  border:1px solid rgba(0,0,0,0.05);
+  box-shadow:var(--shadow);
+  transition:.2s;
+}
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 50px rgba(0,0,0,0.10);
+}
+
+.card-head{display:flex;gap:12px;align-items:center}
+.cover{
+  width:65px;height:65px;
+  background:linear-gradient(135deg,#f5f7fa,#dce3f4);
+  border-radius:12px;
+  font-weight:800;
+  font-size:16px;
+  display:flex;justify-content:center;align-items:center;
+  color:var(--accent);
+}
+
+.song-title{font-weight:700;font-size:15px;margin-bottom:3px}
+.song-sub{font-size:13px;color:var(--muted)}
+
+.controls{display:flex;gap:14px;margin-top:10px;align-items:center}
+
+/* ---------------------- BOTON PLAY/PAUSE MODERNO ---------------------- */
+.play-btn {
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  border:0;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+  box-shadow:0 8px 30px rgba(0,0,0,0.15);
+  font-size:20px;
+  transition:transform .2s, box-shadow .2s;
+}
+
+.play-btn:hover{
+  transform:scale(1.1);
+  box-shadow:0 12px 35px rgba(0,0,0,0.25);
+}
+
+/* BARRA DE PROGRESO */
+.progress-wrap{flex:1}
+.progress{
+  height:7px;
+  background:#e5e8ef;
+  border-radius:999px;
+  overflow:hidden;
+}
+.progress i{
+  display:block;
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  transition: width 0.2s linear;
+}
+
+.time-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+
+.card-footer{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:10px;
+}
+
+.download{
+  padding:8px 12px;border-radius:10px;
+  border:1px solid rgba(0,0,0,0.08);
+  color:var(--muted);text-decoration:none;font-size:13px
+}
+
+.yt-btn{
+  padding:6px 12px;
+  background:#ff0000;
+  color:white;
+  border-radius:8px;
+  font-size:13px;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* ---------------- REPRODUCTOR GENERAL ---------------- */
+.global-player{
+  margin:25px 0;
+  padding:20px;
+  background:white;
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  border:1px solid rgba(0,0,0,0.06);
+  display:flex;
+  gap:20px;
+  align-items:center;
+}
+
+.gp-btn{
+  padding:12px 20px;
+  border:0;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:white;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:15px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ---------------- CABECERA ---------------- -->
+  <header>
+    <div class="logo">MA</div>
+    <div class="title">
+      <h1>Ministerio de Alabanza</h1>
+      <div class="subtitle">“Jesucristo es el mismo ayer, y hoy, y por los siglos”</div>
+      <div class="meta-pill">Repertorio Oficial — Vigilia</div>
+    </div>
+  </header>
+
+
+
+
+  <!-- lista compacta -->
+  <div class="compact-list">
+    <ol>
+      <li>Pues Tú Glorioso</li>
+      <li>Yo Celebraré</li>
+      <li>Grande es el Señor</li>
+      <li>Cantaré al Señor por Siempre</li>
+      <li>Cántico Nuevo Cantaré a Jehová</li>
+      <li>No Hay Santo Como el Señor</li>
+      <li>El Poderoso Está del Lado de Nosotros</li>
+      <li>Pacientemente Esperé en Jehová</li>
+      <li>Toda Rodilla</li>
+      <li>Admirable – Transición</li>
+      <li>Sube, Sube, Sube</li>
+      <li>Melodía de unción 2</li>
+      <li>Alístate</li>
+      <li>Libertad</li>
+      <li>Gloria Revelada</li>
+      <li>Movimiento de Gloria</li>
+      <li>Por Gracia</li>
+    </ol>
+  </div>
+
+  <!-- tarjetas -->
+  <div class="grid" id="songsGrid"></div>
+
+</div>
+
+<script>
+const songs = [
+  {id:'s1', title:'Medley Pues Tú Glorioso', artist:'Ministerio', src:'src/medley1.mp3', yt:'https://www.youtube.com/watch?v=F7iJem4L8JU'},
+  {id:'s6', title:'Medley No Hay Santo Como el Señor', artist:'Ministerio', src:'src/medley2.mp3', yt:'https://www.youtube.com/watch?v=7ZYRndG09fY'},
+  {id:'s9', title:'Toda Rodilla', artist:'Ministerio', src:'src/todarodilla.mp3', yt:'https://www.youtube.com/watch?v=veoDwNN9I0E'},
+  {id:'s10', title:'Admirable – Transición', artist:'Ministerio', src:'src/medley3.mp3', yt:'https://www.youtube.com/watch?v=SYca5w5NNd8'},
+  {id:'s11', title:'Sube, Sube, Sube', artist:'Ministerio', src:'src/subesube.mp3', yt:'https://www.youtube.com/watch?v=wIlwZsufD2Q&list=RDwIlwZsufD2Q'},
+  {id:'s12', title:'Melodía de unción 2', artist:'Ministerio', src:'src/melodiauncion2.mp3', yt:'https://www.youtube.com/watch?v=6yud1dAgeDA'},
+  {id:'s13', title:'Alístate', artist:'Ministerio', src:'src/alistate.mp3', yt:'https://www.youtube.com/watch?v=r2r1JgGFIkM'},
+  {id:'s14', title:'Libertad', artist:'Ministerio', src:'src/libertad.mp3', yt:'https://www.youtube.com/watch?v=mKwsfwM8AmY'},
+  {id:'s15', title:'Gloria Revelada', artist:'Ministerio', src:'src/medley4.mp3', yt:'https://www.youtube.com/watch?v=8r2iT0SaLyk'},
+  {id:'s17', title:'Por Gracia (TENTATIVA)', artist:'Ministerio', src:'src/porgracia.mp3', yt:'https://www.youtube.com/watch?v=1HxW-y-rd5k'},
+];
+
+
+let currentAudio = null;
+const grid = document.getElementById("songsGrid");
+
+function createCard(song,index){
+  const div = document.createElement("div");
+  div.className = "card";
+
+  div.innerHTML = `
+    <div class="card-head">
+      <div class="cover">${index+1}</div>
+      <div>
+        <div class="song-title">${song.title}</div>
+        <div class="song-sub">${song.artist}</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="play-btn"><i class="fa-solid fa-play"></i></button>
+      <div class="progress-wrap">
+        <div class="progress"><i></i></div>
+        <div class="time-row"><span class="current">0:00</span><span class="duration">0:00</span></div>
+      </div>
+    </div>
+
+   <div class="card-footer">
+  <a class="download" href="${song.src}" download>Descargar</a>
+  <a class="yt-btn" href="${song.yt}" target="_blank">YouTube</a>
+</div>
+
+  `;
+
+  const audio = document.createElement("audio");
+  audio.src = song.src;
+  audio.preload = "metadata";
+
+  const playBtn = div.querySelector(".play-btn");
+  const progressBar = div.querySelector(".progress i");
+  const current = div.querySelector(".current");
+  const duration = div.querySelector(".duration");
+
+  playBtn.onclick = ()=>{
+    if(currentAudio && currentAudio !== audio){
+      currentAudio.pause();
+      const prevBtn = currentAudio.parentElement?.querySelector(".play-btn i");
+      if(prevBtn) prevBtn.className = "fa-solid fa-play";
+    }
+    currentAudio = audio;
+    if(audio.paused){
+      audio.play();
+      playBtn.querySelector("i").className = "fa-solid fa-pause";
+    } else {
+      audio.pause();
+      playBtn.querySelector("i").className = "fa-solid fa-play";
+    }
+  }
+
+  audio.addEventListener("timeupdate",()=>{
+    const p = audio.currentTime / audio.duration * 100;
+    progressBar.style.width = p+"%";
+    current.textContent = formatTime(audio.currentTime);
+  });
+
+  audio.addEventListener("loadedmetadata",()=>{
+    duration.textContent = formatTime(audio.duration);
+  });
+
+  audio.addEventListener("ended", ()=>{
+    playBtn.querySelector("i").className = "fa-solid fa-play";
+  });
+
+  div.appendChild(audio);
+  return div;
+}
+
+function render(){
+  grid.innerHTML="";
+  songs.forEach((song,i)=>grid.appendChild(createCard(song,i)));
+}           
+
+function formatTime(t){
+  if(!isFinite(t)) return "0:00";
+  const m = Math.floor(t/60);
+  const s = Math.floor(t%60).toString().padStart(2,"0");
+  return `${m}:${s}`;
+}
+
+render();
+
+/* ---------------- REPRODUCTOR GENERAL ---------------- */
+const playAllBtn = document.getElementById("playAllBtn");
+playAllBtn.onclick = ()=>{
+  let index=0;
+  const playNext = ()=>{
+    if(index>=songs.length) return;
+    const audio = grid.children[index].querySelector("audio");
+    const btn = grid.children[index].querySelector(".play-btn i");
+    currentAudio?.pause();
+    currentAudio = audio;
+    audio.play();
+    btn.className = "fa-solid fa-pause";
+    audio.onended = ()=>{
+      btn.className = "fa-solid fa-play";
+      index++;
+      playNext();
+    }
+  }
+  playNext();
+};
+
+</script>
+
+</body>
+</html>
